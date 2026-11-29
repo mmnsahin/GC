@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Genel Cerrahi Sözlü</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F7F4; --card:#FFFFFF; --ink:#18211D; --muted:#5E6B64; --line:#D5DBD6;
+  --scrub:#1D4E89; --scrub-tint:#E4ECF6; --warn:#8A5200; --warn-bg:#FBF1DF;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  box-sizing:border-box;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#121614; --card:#1A201D; --ink:#E4EAE6; --muted:#9AA8A0; --line:#2C3531;
+  --scrub:#8DB8EA; --scrub-tint:#1B2635; --warn:#F0B86A; --warn-bg:#2D2414;}}
+:root[data-theme="dark"]{
+  --paper:#121614; --card:#1A201D; --ink:#E4EAE6; --muted:#9AA8A0; --line:#2C3531;
+  --scrub:#8DB8EA; --scrub-tint:#1B2635; --warn:#F0B86A; --warn-bg:#2D2414;}
+
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--scrub)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--scrub);outline-offset:2px}
+
+.wrap{max-width:640px;margin:0 auto;padding:56px 24px 80px}
+h1{font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.12;margin:0 0 32px;font-weight:700;letter-spacing:-.01em}
+.lead{margin:0 0 32px;color:var(--muted)}
+
+.menu{display:flex;flex-direction:column;gap:12px}
+.menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-size:1.15rem;font-weight:700;transition:border-color .15s,background .15s}
+.menu a small{display:block;font-size:.88rem;font-weight:400;color:var(--muted);margin-top:2px}
+.menu a span.chev{color:var(--scrub);font-size:1.4rem;line-height:1}
+.menu a:hover{border-color:var(--scrub);background:var(--scrub-tint)}
+
+.guide{margin-top:12px}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:transparent;border:1px solid var(--scrub);border-radius:12px;color:var(--scrub);font-weight:600;cursor:pointer;text-align:left}
+.gbtn:hover{background:var(--scrub-tint)}
+.gbtn .arr{transition:transform .2s}
+.gbtn[aria-expanded="true"] .arr{transform:rotate(180deg)}
+.gbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.gbody.open{grid-template-rows:1fr}
+.gbody>div{overflow:hidden}
+.gcontent{margin-top:12px;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.wish{margin:28px 0 0;padding:12px 14px;background:var(--scrub-tint);color:var(--scrub);border-radius:8px;font-weight:600}
+#evb{-webkit-tap-highlight-color:transparent}
+#evbov{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px}
+#evbov[hidden]{display:none}
+#evbov img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.gcontent h2{font-size:1.05rem;margin:18px 0 6px;color:var(--scrub)}
+.gcontent h2:first-of-type{margin-top:0}
+.gcontent p{margin:0 0 10px;font-family:var(--serif);font-size:1.04rem;line-height:1.62}
+.src{font-family:var(--sans);font-size:.72rem;font-weight:600;color:var(--scrub);background:var(--scrub-tint);border-radius:4px;padding:1px 5px;white-space:nowrap;vertical-align:1px}
+.note{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.93rem}
+
+#duyuru{width:min(320px,calc(100% - 32px));max-height:calc(100% - 32px);padding:20px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+#duyuru::backdrop{background:rgba(0,0,0,.45)}
+#duyuru h2{margin:0 0 8px;font-size:1.05rem;color:var(--scrub)}
+#duyuru p{margin:0 0 16px;white-space:pre-line;overflow-wrap:anywhere}
+#duyuru button{width:100%;padding:10px;background:transparent;border:1px solid var(--scrub);border-radius:8px;color:var(--scrub);font-weight:600;cursor:pointer}
+#duyuru button:hover{background:var(--scrub-tint)}
+
+@media (prefers-reduced-motion:reduce){.gbody,.gbtn .arr,.menu a{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Genel Cerrahi Çalışma Sitesi</h1>
+
+  <nav class="menu" aria-label="Sayfalar">
+    <a href="sorular.html"><div>Genel soru çözüm<small>Soruların konu başlığına göre birleştirilmiş hali</small></div><span class="chev" aria-hidden="true">›</span></a>
+    <a href="flash.html"><div>Flashcard<small>Boyama Kitabı soruları</small></div><span class="chev" aria-hidden="true">›</span></a>
+    <a href="cark.html"><div>Çark<small>Boyama Kitabı sorularında dönen çark</small></div><span class="chev" aria-hidden="true">›</span></a>
+    <a href="excel/index.html"><div>Excel<small>Geçen seneki excel dosyası</small></div><span class="chev" aria-hidden="true">›</span></a>
+  </nav>
+
+  <p class="wish"> Güzelimiz GC de herkese başarılar... ~ <span id="evb">MMNŞ</span></p>
+  <div id="evbov" hidden><img src="EvB.jpeg" alt=""></div>
+
+  <section class="guide">
+    <button class="gbtn" id="gb" aria-expanded="false" aria-controls="gc">Sitenin kullanımı  <span class="arr" aria-hidden="true">▾</span></button>
+    <div class="gbody" id="gbody"><div>
+      <div class="gcontent" id="gc" role="region" aria-label="Sitenin kullanımı">
+        
+        <h2>Genel soru çözüm</h2>
+        <p>Malum boyama kitabında sorular çok karışık şekilde yer alıyor ve her soruda farklı şekilde açıklıyorlar. Bundan dolayı aynı konu ile ilgili olanları tek bir metin altında birleştirdim. O konun en altında da birleşik cevap için kullandığı sorular değiştirilmemiş hali ile yer alıyor. Cümlelerin sonunda yer alan  (<span class="src">A</span>, <span class="src">B, C</span> gibi), harfler o bilginin hangi sorunun cevabından geldiğini gösterir. Bilginin kontrolü için o soruya bakabilirsiniz. </p>
+        <p> Bir de bazı yerlerde konu boyama kitabinda karışık anlatıldığından anlaşılması zor oluyor. Aynı konuyu bir de yapay zekaya anlattırdım. En üstte ai ile anlata tıkladığınızda ai anlatımı açılıyor.</p>
+
+        <h2>Flashcard</h2>
+        <p> Boyama kitabındaki soruları rastgele şekilde sorulduğu sayfa. Bir konuya çalıştıktan sonra filtrelerden o konuyu seçip kendinizi test edebilirsiniz.(Ben öyle yaptım :D) Hocalara görede filtre ekleyebilirsiniz. Özellikle sözlü sabahı işinize yarayabilir.</p>
+
+        <h2>Excel</h2>
+        <p>Excel dosyasında soruları anlatırken bunu sordu şunu sordu diyip geçmişler. Orda metni parçalara ayırıp sorduğu parçaları ayırt edildi ve üstüne tıkladığında cevabı yazıyor. (Dikkat bazılarında yanış anladığı için farklı bir konu açıklamsı yazmış. Konu başlığını kontrol edin. Bilgiler doğru sadece başlık sorudaki olmadığı için farklı bir şeyi cevaplıyor)</p>
+
+        <p> 
+          
+        </p>
+        <p >Bu süreçte yapay zekada kullandığımdan hata olabilir. Hata bulursanız bana ulaşabilirsiniz.</p>
+
+      </div>
+    </div></div>
+  </section>
+</main>
+<dialog id="duyuru" aria-labelledby="duyuru-baslik">
+  <h2 id="duyuru-baslik">Duyuru</h2>
+  <p id="duyuru-metin"></p>
+  <form method="dialog"><button>Kapat</button></form>
+</dialog>
+<script>
+const gb=document.getElementById('gb'),gbody=document.getElementById('gbody');
+gb.addEventListener('click',()=>{
+  const open=gb.getAttribute('aria-expanded')!=='true';
+  gb.setAttribute('aria-expanded',open);
+  gbody.classList.toggle('open',open);
+});
+const evbov=document.getElementById('evbov');
+document.getElementById('evb').addEventListener('click',()=>{evbov.hidden=false});
+evbov.addEventListener('click',()=>{evbov.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')evbov.hidden=true});
+
+// Duyuru: duyuru.txt'nin ilk karakteri 1 ise açık, 0 ise kapalı; kalanı duyuru metni.
+// Kapatılan metnin özeti cookie'de tutulur, metin değişince duyuru yeniden görünür.
+fetch('duyuru.txt',{cache:'no-store'})
+  .then(r=>r.ok?r.text():'')
+  .then(t=>{
+    t=t.replace(/\r\n/g,'\n').trim();
+    const metin=t.slice(1).trim();
+    if(t[0]!=='1'||!metin)return;
+    let h=5381;
+    for(const c of metin)h=(h*33^c.codePointAt(0))>>>0;
+    const kayit='gc_duyuru='+h.toString(36);
+    if(document.cookie.split('; ').includes(kayit))return;
+    const kutu=document.getElementById('duyuru');
+    document.getElementById('duyuru-metin').textContent=metin;
+    kutu.addEventListener('close',()=>{document.cookie=kayit+'; max-age=31536000; SameSite=Lax'});
+    kutu.showModal();
+  })
+  .catch(()=>{});
+</script>
+</body>
+</html>

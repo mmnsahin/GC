@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Genel Cerrahi Sözlü</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1D4E89">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="GC Sözlü">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -39,6 +44,8 @@ h1{font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.12;margin:0 0 32px;font-weig
 .menu a span.chev{color:var(--scrub);font-size:1.4rem;line-height:1}
 .menu a:hover{border-color:var(--scrub);background:var(--scrub-tint)}
 
+#indir{width:100%;margin-top:12px;padding:14px 20px;background:var(--scrub);border:1px solid var(--scrub);border-radius:12px;color:var(--card);font-weight:700;cursor:pointer}
+#indir[hidden]{display:none}
 .guide{margin-top:12px}
 .gbtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:transparent;border:1px solid var(--scrub);border-radius:12px;color:var(--scrub);font-weight:600;cursor:pointer;text-align:left}
 .gbtn:hover{background:var(--scrub-tint)}
@@ -59,12 +66,14 @@ h1{font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.12;margin:0 0 32px;font-weig
 .src{font-family:var(--sans);font-size:.72rem;font-weight:600;color:var(--scrub);background:var(--scrub-tint);border-radius:4px;padding:1px 5px;white-space:nowrap;vertical-align:1px}
 .note{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.93rem}
 
-#duyuru{width:min(320px,calc(100% - 32px));max-height:calc(100% - 32px);padding:20px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
-#duyuru::backdrop{background:rgba(0,0,0,.45)}
-#duyuru h2{margin:0 0 8px;font-size:1.05rem;color:var(--scrub)}
+#duyuru,#kurulum{width:min(320px,calc(100% - 32px));max-height:calc(100% - 32px);padding:20px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+#duyuru::backdrop,#kurulum::backdrop{background:rgba(0,0,0,.45)}
+#duyuru h2,#kurulum h2{margin:0 0 8px;font-size:1.05rem;color:var(--scrub)}
+#kurulum ol{margin:0 0 16px;padding-left:20px}
+#kurulum li{margin-bottom:6px}
 #duyuru p{margin:0 0 16px;white-space:pre-line;overflow-wrap:anywhere}
-#duyuru button{width:100%;padding:10px;background:transparent;border:1px solid var(--scrub);border-radius:8px;color:var(--scrub);font-weight:600;cursor:pointer}
-#duyuru button:hover{background:var(--scrub-tint)}
+#duyuru button,#kurulum button{width:100%;padding:10px;background:transparent;border:1px solid var(--scrub);border-radius:8px;color:var(--scrub);font-weight:600;cursor:pointer}
+#duyuru button:hover,#kurulum button:hover{background:var(--scrub-tint)}
 
 @media (prefers-reduced-motion:reduce){.gbody,.gbtn .arr,.menu a{transition:none}}
 </style>
@@ -79,6 +88,8 @@ h1{font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.12;margin:0 0 32px;font-weig
     <a href="cark.html"><div>Çark<small>Boyama Kitabı sorularında dönen çark</small></div><span class="chev" aria-hidden="true">›</span></a>
     <a href="excel/index.html"><div>Excel<small>Geçen seneki excel dosyası</small></div><span class="chev" aria-hidden="true">›</span></a>
   </nav>
+
+  <button type="button" id="indir" hidden>Telefona indir</button>
 
   <p class="wish"> Güzelimiz GC de herkese başarılar... ~ <span id="evb">MMNŞ</span></p>
   <div id="evbov" hidden><img src="EvB.jpeg" alt=""></div>
@@ -112,6 +123,11 @@ h1{font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.12;margin:0 0 32px;font-weig
   <p id="duyuru-metin"></p>
   <form method="dialog"><button>Kapat</button></form>
 </dialog>
+<dialog id="kurulum" aria-labelledby="kurulum-baslik">
+  <h2 id="kurulum-baslik">Telefona indir</h2>
+  <ol id="kurulum-adimlar"></ol>
+  <form method="dialog"><button>Kapat</button></form>
+</dialog>
 <script>
 const gb=document.getElementById('gb'),gbody=document.getElementById('gbody');
 gb.addEventListener('click',()=>{
@@ -142,6 +158,24 @@ fetch('duyuru.txt',{cache:'no-store'})
     kutu.showModal();
   })
   .catch(()=>{});
+
+// Telefona kurulum: tarayıcı kurulum penceresi veriyorsa onu aç, vermiyorsa adımları göster.
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+const indir=document.getElementById('indir');
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.userAgent.includes('Macintosh')&&navigator.maxTouchPoints>1);
+const kurulu=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let istem=null;
+if(!kurulu&&(ios||/Android/.test(navigator.userAgent)))indir.hidden=false;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();istem=e;indir.hidden=false});
+addEventListener('appinstalled',()=>{indir.hidden=true});
+indir.addEventListener('click',async()=>{
+  if(istem){const i=istem;istem=null;i.prompt();return;}
+  const adimlar=ios
+    ?['Alttaki (ya da üstteki) Paylaş düğmesine dokunun.','Listeden "Ana Ekrana Ekle"yi seçin.','Sağ üstten "Ekle"ye dokunun.','Seçenek görünmüyorsa siteyi Safari\'de açın.']
+    :['Tarayıcının menüsünü (⋮) açın.','"Uygulamayı yükle" ya da "Ana ekrana ekle"yi seçin.','Seçenek görünmüyorsa siteyi Chrome\'da açın.'];
+  document.getElementById('kurulum-adimlar').replaceChildren(...adimlar.map(m=>{const li=document.createElement('li');li.textContent=m;return li}));
+  document.getElementById('kurulum').showModal();
+});
 </script>
 </body>
 </html>
